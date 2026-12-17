@@ -51,7 +51,8 @@ try {
 
 	fs.mkdirSync(targetDir, { recursive: true });
 
-	const copied = new Set(['index.php']);
+	const kept = new Set(['index.php', '.htaccess']);
+	const copied = new Set(kept);
 
 	copyFile(distDir, entryPath, entryName, copied);
 	copyFile(distDir, path.join(distDir, 'style.css'), 'style.css', copied);
@@ -93,7 +94,7 @@ try {
 		}
 	}
 
-	const names = [...copied].filter((name) => name !== 'index.php').sort();
+	const names = [...copied].filter((name) => !kept.has(name)).sort();
 
 	console.log(`@n8n/chat@${version}`);
 	console.log(names.join('\n'));

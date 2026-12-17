@@ -93,7 +93,7 @@ To copy a new version into `assets/vendor/n8n-chat/`:
 node scripts/copy-n8n-chat.mjs
 ```
 
-The script downloads that version with `npm pack` and copies the browser files. Commit the updated files in `assets/vendor/n8n-chat/`, including `LICENSE.md`, and update the version number near the top of this README.
+The script downloads that version with `npm pack` and copies the browser files. It leaves `index.php` and `.htaccess` in place. The `.htaccess` file tells Apache to serve `.mjs` as `application/javascript`. Commit the updated files in `assets/vendor/n8n-chat/`, including `LICENSE.md`, and update the version number near the top of this README.
 
 ## License
 

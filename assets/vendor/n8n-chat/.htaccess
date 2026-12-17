@@ -1,0 +1,5 @@
+# Shared Apache builds often omit .mjs from mime.types.
+# Module scripts are rejected when Content-Type is missing.
+<IfModule mod_mime.c>
+	AddType application/javascript .mjs
+</IfModule>
