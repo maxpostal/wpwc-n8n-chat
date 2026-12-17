@@ -1,0 +1,14 @@
+{
+	"name": "wpwc-n8n-chat",
+	"private": true,
+	"description": "Downloads the pinned @n8n/chat tarball and copies its browser bundle into assets/vendor/n8n-chat. Do not npm install: the dependency tree is unused. WordPress does not run this package.",
+	"scripts": {
+		"vendor:copy": "node scripts/copy-n8n-chat.mjs"
+	},
+	"dependencies": {
+		"@n8n/chat": "2.5.6"
+	},
+	"engines": {
+		"node": ">=18"
+	}
+}

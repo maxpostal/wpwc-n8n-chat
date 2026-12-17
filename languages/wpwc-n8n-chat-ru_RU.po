@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WPWC n8n Chat 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wpwc.app\n"
+"Last-Translator: WPWC\n"
+"Language-Team: Russian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T15:57:46+00:00\n"
+"PO-Revision-Date: 2026-12-17 13:10+0300\n"
+"Language: ru_RU\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wpwc-n8n-chat\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Plugin Name of the plugin
+#: wpwc-n8n-chat.php
+msgid "WPWC n8n Chat"
+msgstr "WPWC Чат n8n"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: wpwc-n8n-chat.php
+msgid "https://wpwc.app"
+msgstr "https://wpwc.app"
+
+#. Description of the plugin
+#: wpwc-n8n-chat.php
+msgid "Embeds a local n8n chat widget and loads it only after the visitor opens it."
+msgstr "Встраивает локальный виджет чата n8n и загружает его только после того, как посетитель его откроет."
+
+#. Author of the plugin
+#: wpwc-n8n-chat.php
+msgid "WPWC"
+msgstr "WPWC"
+
+#: includes/Admin/Settings.php:136
+msgid "Online chat"
+msgstr "Онлайн-чат"
+
+#: includes/Admin/Settings.php:137
+msgid "Online consultant"
+msgstr "Онлайн-консультант"
+
+#: includes/Admin/Settings.php:140
+msgid "Hello! I am an AI assistant. Ask a question, and I will do my best to help."
+msgstr "Здравствуйте! Я ИИ-помощник. Задайте вопрос, и я постараюсь помочь."
+
+#: includes/Admin/Settings.php:141
+msgid "Write your question..."
+msgstr "Напишите ваш вопрос..."
+
+#: includes/Admin/Settings.php:152
+#: includes/Admin/Settings.php:153
+msgid "n8n Chat"
+msgstr "Чат n8n"
+
+#: includes/Admin/Settings.php:178
+msgid "Connection"
+msgstr "Подключение"
+
+#: includes/Admin/Settings.php:185
+msgid "Texts & Localization"
+msgstr "Тексты"
+
+#: includes/Admin/Settings.php:192
+msgid "Appearance & Visibility"
+msgstr "Оформление и показ"
+
+#: includes/Admin/Settings.php:230
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/Admin/Settings.php:242
+msgid "The widget stays hidden until it is enabled and a webhook URL is saved."
+msgstr "Виджет скрыт, пока он не включён и не сохранён URL вебхука."
+
+#: includes/Admin/Settings.php:251
+msgid "Leave a text field empty to use its translated default."
+msgstr "Оставьте текстовое поле пустым, чтобы использовать перевод значения по умолчанию."
+
+#: includes/Admin/Settings.php:260
+msgid "Colors and offsets apply to the launcher. The chat bundle loads after the visitor opens it, and again on later pages of the same browser tab. A non-empty show list limits the widget to those pages."
+msgstr "Цвета и отступы применяются к кнопке. Бандл чата загружается после того, как посетитель его откроет, и снова на следующих страницах той же вкладки браузера. Непустой список показа ограничивает виджет этими страницами."
+
+#: includes/Admin/Settings.php:429
+msgid "Enable the chat widget on the site"
+msgstr "Включить виджет чата на сайте"
+
+#: includes/Admin/Settings.php:430
+msgid "While this is off, or the webhook URL is empty, the plugin prints nothing on the front end."
+msgstr "Пока этот пункт выключен или URL вебхука пуст, плагин ничего не выводит на сайте."
+
+#: includes/Admin/Settings.php:435
+msgid "n8n chat webhook URL"
+msgstr "Webhook URL чата n8n"
+
+#: includes/Admin/Settings.php:436
+msgid "https is always allowed. http is allowed only when the site environment is local or development. The browser applies the same scheme rule. Do not put a username or password in the address: visitors can read the saved URL in the page source."
+msgstr "Схема https разрешена всегда. Схема http разрешена только если окружение сайта — local или development. Браузер применяет то же правило к схеме. Не указывайте в адресе имя пользователя или пароль: посетители видят сохранённый URL в исходном коде страницы."
+
+#: includes/Admin/Settings.php:442
+msgid "Chat button label (aria-label / tooltip)"
+msgstr "Подпись кнопки чата (aria-label / подсказка)"
+
+#: includes/Admin/Settings.php:449
+msgid "Chat window title"
+msgstr "Заголовок окна чата"
+
+#: includes/Admin/Settings.php:456
+msgid "Window subtitle"
+msgstr "Подзаголовок окна"
+
+#: includes/Admin/Settings.php:457
+msgid "Leave empty to hide the line under the title."
+msgstr "Оставьте пустым, чтобы скрыть строку под заголовком."
+
+#: includes/Admin/Settings.php:462
+msgid "Welcome messages (one per line)"
+msgstr "Приветственные сообщения (каждое с новой строки)"
+
+#: includes/Admin/Settings.php:463
+msgid "Each non-empty line becomes a separate opening message. Text longer than 2000 characters is shortened."
+msgstr "Каждая непустая строка становится отдельным приветственным сообщением. Текст длиннее 2000 символов сокращается."
+
+#: includes/Admin/Settings.php:469
+msgid "Input placeholder"
+msgstr "Плейсхолдер поля ввода"
+
+#: includes/Admin/Settings.php:475
+msgid "Primary accent color (HEX)"
+msgstr "Основной акцентный цвет (HEX)"
+
+#: includes/Admin/Settings.php:481
+msgid "Chat window header color (HEX)"
+msgstr "Цвет шапки окна чата (HEX)"
+
+#: includes/Admin/Settings.php:487
+msgid "Desktop bottom offset (px)"
+msgstr "Отступ кнопки снизу на десктопе (px)"
+
+#: includes/Admin/Settings.php:493
+msgid "Right offset (px)"
+msgstr "Отступ кнопки справа (px)"
+
+#: includes/Admin/Settings.php:499
+msgid "Mobile bottom offset (px)"
+msgstr "Отступ кнопки снизу на мобильных (px)"
+
+#: includes/Admin/Settings.php:505
+msgid "Hide on pages (post IDs, comma-separated)"
+msgstr "Скрыть на страницах (ID записей через запятую)"
+
+#: includes/Admin/Settings.php:506
+msgid "Saved as a normalized list of positive IDs, for example 12,45,98. At most 100 IDs are kept. Ignored while Show on pages is not empty."
+msgstr "Сохраняется как нормализованный список положительных ID, например 12,45,98. Хранится не больше 100 ID. Не применяется, пока список «Показывать на страницах» не пуст."
+
+#: includes/Admin/Settings.php:511
+msgid "Show on pages (post IDs, comma-separated)"
+msgstr "Показывать на страницах (ID записей через запятую)"
+
+#: includes/Admin/Settings.php:512
+msgid "When this list is not empty, the widget is shown only on these IDs. Hide on pages is ignored. At most 100 IDs are kept."
+msgstr "Если список не пуст, виджет показывается только на этих ID. Список скрытия игнорируется. Хранится не больше 100 ID."
+
+#: includes/Admin/Settings.php:539
+msgid "The webhook URL was rejected. Use https. http is allowed only on local and development sites."
+msgstr "URL вебхука отклонён. Используйте https. http разрешён только на сайтах с окружением local или development."
+
+#: includes/Frontend/Widget.php:336
+msgid "Start a conversation"
+msgstr "Начать диалог"
+
+#: includes/Frontend/Widget.php:337
+msgid "Close chat"
+msgstr "Закрыть чат"

@@ -1,0 +1,204 @@
+/**
+ * Launcher button and the chat-window overrides that do not depend on the bundle.
+ *
+ * Color and offset values come from the inline style printed with this file.
+ * html:root is one element more specific than the bundle's :root, so these
+ * position tokens still win after style.css is added on the first click.
+ */
+
+html:root,
+#wpwc-n8n-chat {
+	--chat--window--bottom: var(--wpwc-chat-bottom, 24px);
+	--chat--window--right: var(--wpwc-chat-right, 20px);
+	--chat--window--z-index: 990;
+	--chat--font-family: inherit;
+	--chat--toggle--size: 56px;
+}
+
+@media (max-width: 480px) {
+	html:root,
+	#wpwc-n8n-chat {
+		--chat--window--bottom: var(--wpwc-chat-bottom-mobile, 20px);
+		--chat--toggle--size: 52px;
+	}
+}
+
+.wpwc-n8n-chat-launcher {
+	position: fixed;
+	z-index: 990;
+	right: var(--wpwc-chat-right, 20px);
+	bottom: var(--wpwc-chat-bottom, 24px);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--chat--color--primary, #d61c3b);
+	color: #fff;
+	line-height: 0;
+	cursor: pointer;
+	box-shadow: 0 8px 24px rgba(31, 43, 68, 0.28);
+}
+
+.wpwc-n8n-chat-launcher:hover {
+	background: var(--chat--color--primary-shade-50, #c51a36);
+}
+
+.wpwc-n8n-chat-launcher:active {
+	background: var(--chat--color--primary--shade-100, #b41832);
+}
+
+.wpwc-n8n-chat-launcher:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
+.wpwc-n8n-chat-launcher__icon {
+	display: block;
+	width: 28px;
+	height: 28px;
+}
+
+/* Reserved for the loader: the click disables the button and hides it once the bundle toggle takes over. */
+.wpwc-n8n-chat-launcher.is-loading {
+	cursor: progress;
+}
+
+.wpwc-n8n-chat-launcher.is-loading .wpwc-n8n-chat-launcher__icon {
+	visibility: hidden;
+}
+
+.wpwc-n8n-chat-launcher.is-loading::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	width: 22px;
+	height: 22px;
+	margin: auto;
+	border: 2px solid rgba(255, 255, 255, 0.35);
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: wpwc-n8n-chat-spin 0.7s linear infinite;
+}
+
+.wpwc-n8n-chat-launcher.is-hidden {
+	display: none;
+}
+
+@media (max-width: 480px) {
+	.wpwc-n8n-chat-launcher {
+		right: var(--wpwc-chat-right, 20px);
+		bottom: var(--wpwc-chat-bottom-mobile, 20px);
+		width: 52px;
+		height: 52px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wpwc-n8n-chat-launcher.is-loading::after {
+		animation: none;
+	}
+}
+
+@keyframes wpwc-n8n-chat-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/*
+ * The open window has to clear the cookie notice (z-index: 1000). The closed
+ * toggle stays at 990. @n8n/chat keeps a closed window in the DOM with
+ * display:none via v-show, so :has() can tell the two states apart.
+ */
+#wpwc-n8n-chat .chat-window-wrapper:has(.chat-window:not([style*="display: none"]):not([style*="display:none"])) {
+	z-index: 1050;
+}
+
+.chat-window-wrapper,
+.chat-window-wrapper .chat-window {
+	box-sizing: border-box;
+}
+
+.chat-window-wrapper {
+	max-width: calc(100vw - 1.5rem);
+	max-height: calc(100dvh - 1rem);
+}
+
+.chat-window-wrapper .chat-window {
+	max-width: 100%;
+	max-height: calc(100dvh - var(--chat--toggle--size) - 2.75rem);
+}
+
+.chat-powered-by {
+	display: none;
+}
+
+/*
+ * The send control has an 8px vertical margin, so the input row is taller
+ * than the textarea. align-items: flex-end then drops the field below the icon.
+ * Keep the inset on the footer and align both boxes.
+ */
+#wpwc-n8n-chat .chat-layout .chat-footer {
+	padding-block: 8px;
+}
+
+#wpwc-n8n-chat .chat-input-send-button,
+#wpwc-n8n-chat .chat-input-file-button {
+	margin-block: 0;
+}
+
+#wpwc-n8n-chat .chat-header h1,
+#wpwc-n8n-chat .chat-header p {
+	margin: 0;
+}
+
+/*
+ * Some themes set `body input, body textarea { border: #666 1px solid }` and
+ * paint required fields red or green. The chat field draws its own border.
+ */
+#wpwc-n8n-chat input,
+#wpwc-n8n-chat textarea {
+	border: 0;
+	outline: none;
+}
+
+#wpwc-n8n-chat input:focus:required:invalid,
+#wpwc-n8n-chat textarea:focus:required:invalid,
+#wpwc-n8n-chat input:required:valid,
+#wpwc-n8n-chat textarea:required:valid {
+	border-color: transparent;
+}
+
+/*
+ * Inline code uses a light chip. On the accent user bubble that chip is unreadable.
+ */
+#wpwc-n8n-chat .chat-message-from-user .n8n-markdown :not(pre) > code,
+#wpwc-n8n-chat .chat-message-from-user .n8n-markdown pre {
+	color: inherit;
+	background-color: rgba(0, 0, 0, 0.18);
+	border-color: rgba(255, 255, 255, 0.22);
+}
+
+#wpwc-n8n-chat .chat-message-from-user .n8n-markdown pre code {
+	color: inherit;
+	background-color: transparent;
+	border-color: transparent;
+}
+
+/*
+ * A thematic break starts the footnote. Every paragraph after that hr
+ * is set smaller, the way a caption sits under a rule.
+ */
+#wpwc-n8n-chat .chat-message-markdown hr ~ p {
+	font-size: 0.78rem;
+	line-height: 1.35;
+	opacity: 0.75;
+}

@@ -1,0 +1,17 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    phpVersion: 80300
+    level: 8
+    paths:
+        - includes
+        - wpwc-n8n-chat.php
+        - uninstall.php
+    bootstrapFiles:
+        - phpstan-bootstrap-constants.php
+    dynamicConstantNames:
+        - WPWC_N8N_CHAT_VERSION
+        - WPWC_N8N_CHAT_FILE
+        - WPWC_N8N_CHAT_PATH
+        - WPWC_N8N_CHAT_URL

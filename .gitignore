@@ -1,0 +1,35 @@
+# Composer dev tools. Run `composer install` to restore this directory.
+# This rule matches only the top-level vendor directory.
+# assets/vendor/n8n-chat is the browser bundle and must stay in git.
+/vendor/
+
+# npm. WordPress does not run this package. The copy script uses `npm pack`.
+/node_modules/
+/package-lock.json
+npm-debug.log*
+yarn-error.log*
+
+# Tool caches
+.phpcs.cache
+.phpunit.cache
+.phpunit.result.cache
+/coverage/
+.phpstan-cache
+
+# Secrets and local config. Never commit these.
+.env
+.env.*
+auth.json
+*.pem
+*.key
+credentials.json
+
+# Editors and operating-system files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Release archives
+*.zip

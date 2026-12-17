@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<ruleset name="WPWC n8n Chat">
+  <description>WordPress Coding Standards for the n8n chat plugin.</description>
+
+  <file>.</file>
+
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <!-- Front-end assets and the vendored chat bundle are not PHP. -->
+  <exclude-pattern>*/assets/*</exclude-pattern>
+  <exclude-pattern>*/languages/*</exclude-pattern>
+
+  <rule ref="WordPress-Core"/>
+  <rule ref="WordPress-Docs"/>
+  <rule ref="WordPress-Extra"/>
+
+  <!-- PSR-4 file names (Settings.php) do not follow the wp-admin class-*.php convention. -->
+  <rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+    <severity>0</severity>
+  </rule>
+  <rule ref="WordPress.Files.FileName.InvalidClassFileName">
+    <severity>0</severity>
+  </rule>
+
+  <!-- Project uses short array syntax consistently with modern PHP. -->
+  <rule ref="Universal.Arrays.DisallowShortArraySyntax">
+    <severity>0</severity>
+  </rule>
+
+  <config name="minimum_wp_version" value="6.0"/>
+  <config name="testVersion" value="8.3-"/>
+
+  <!-- WordPress hook callbacks often receive parameters they do not use. -->
+  <rule ref="Generic.CodeAnalysis.UnusedFunctionParameter">
+    <severity>0</severity>
+  </rule>
+</ruleset>
