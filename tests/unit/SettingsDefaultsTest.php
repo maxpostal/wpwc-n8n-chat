@@ -48,6 +48,7 @@ class SettingsDefaultsTest extends TestCase {
 		$this->assertSame( '', $settings['include_post_ids'] );
 		$this->assertSame( '', $settings['exclude_post_ids'] );
 		$this->assertSame( 'Online chat', $settings['launcher_label'] );
+		$this->assertSame( 'Ask the AI agent', $settings['teaser_text'] );
 		$this->assertSame( 'Online consultant', $settings['title'] );
 		$this->assertSame( '', $settings['subtitle'] );
 		$this->assertSame( 'Write your question...', $settings['input_placeholder'] );

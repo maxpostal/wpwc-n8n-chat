@@ -155,7 +155,7 @@ class SettingsConstraintsTest extends TestCase {
 	}
 
 	/**
-	 * Launcher label stops at 60 characters and welcome text at 2000.
+	 * Launcher label and the hint stop at 60 characters. Welcome text stops at 2000.
 	 *
 	 * @return void
 	 */
@@ -163,11 +163,13 @@ class SettingsConstraintsTest extends TestCase {
 		$saved = $this->sanitized(
 			[
 				'launcher_label'   => str_repeat( 'a', 61 ),
+				'teaser_text'      => str_repeat( 'c', 61 ),
 				'welcome_messages' => str_repeat( 'b', 2001 ),
 			]
 		);
 
 		$this->assertSame( str_repeat( 'a', 60 ), $saved['launcher_label'] );
+		$this->assertSame( str_repeat( 'c', 60 ), $saved['teaser_text'] );
 		$this->assertSame( 2000, mb_strlen( $saved['welcome_messages'] ) );
 	}
 
