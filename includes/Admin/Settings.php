@@ -66,6 +66,7 @@ class Settings {
 	 */
 	private const TEXT_LIMITS = [
 		'launcher_label'    => 60,
+		'teaser_text'       => 60,
 		'title'             => 80,
 		'subtitle'          => 160,
 		'welcome_messages'  => 2000,
@@ -134,6 +135,7 @@ class Settings {
 	public static function text_defaults(): array {
 		return [
 			'launcher_label'    => __( 'Online chat', 'wpwc-n8n-chat' ),
+			'teaser_text'       => __( 'Ask the AI agent', 'wpwc-n8n-chat' ),
 			'title'             => __( 'Online consultant', 'wpwc-n8n-chat' ),
 			// Empty on purpose: the header shows no subtitle unless one is saved.
 			'subtitle'          => '',
@@ -402,6 +404,7 @@ class Settings {
 			'enabled'              => ! empty( $input['enabled'] ),
 			'webhook_url'          => $this->sanitize_webhook_url( $input ),
 			'launcher_label'       => $this->sanitize_limited_text( $input, 'launcher_label' ),
+			'teaser_text'          => $this->sanitize_limited_text( $input, 'teaser_text' ),
 			'title'                => $this->sanitize_limited_text( $input, 'title' ),
 			'subtitle'             => $this->sanitize_limited_text( $input, 'subtitle' ),
 			'welcome_messages'     => $this->sanitize_welcome_messages( $input ),
@@ -441,6 +444,13 @@ class Settings {
 				'maxlength'   => self::TEXT_LIMITS['launcher_label'],
 				'label'       => __( 'Chat button label (aria-label / tooltip)', 'wpwc-n8n-chat' ),
 				'description' => '',
+			],
+			'teaser_text'          => [
+				'section'     => 'wpwc_n8n_chat_texts',
+				'type'        => 'text',
+				'maxlength'   => self::TEXT_LIMITS['teaser_text'],
+				'label'       => __( 'Chat button hint', 'wpwc-n8n-chat' ),
+				'description' => __( 'Shown once beside the button on the first page of a browser tab, then it closes. Leave empty to use the translated default.', 'wpwc-n8n-chat' ),
 			],
 			'title'                => [
 				'section'     => 'wpwc_n8n_chat_texts',

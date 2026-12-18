@@ -2,14 +2,24 @@
  * Loads @n8n/chat on the first click, then again after window.load
  * when this tab already opened the chat. The vendor files are not
  * requested before that.
+ *
+ * On the first page of a tab the launcher plays a short attention
+ * sequence. A later page in that tab, and a tab that already opened
+ * the chat, leaves the button still.
  */
 (function () {
 	'use strict';
 
 	var config = window.wpwcN8nChatConfig;
 	var storageKey = 'wpwc_n8n_chat_loaded';
+	var attentionKey = 'wpwc_n8n_chat_attention';
+	var teaserDelayMs = 2400;
+	var teaserVisibleMs = 8000;
 	var root = document.getElementById('wpwc-n8n-chat');
 	var button = document.querySelector('.wpwc-n8n-chat-launcher');
+	var teaser = document.querySelector('.wpwc-n8n-chat-teaser');
+	var teaserShowTimer = 0;
+	var teaserHideTimer = 0;
 	var pending = null;
 	var openAfterLoad = false;
 	var state = 'idle';
@@ -190,14 +200,131 @@
 	}
 
 	/**
+	 * @param {string} key sessionStorage key.
+	 * @return {string} Stored value, or an empty string when storage is blocked.
+	 */
+	function readStorage(key) {
+		try {
+			return window.sessionStorage.getItem(key) || '';
+		} catch (error) {
+			return '';
+		}
+	}
+
+	/**
+	 * @param {string} key sessionStorage key.
+	 * @param {string} value Value to store.
 	 * @return {void}
 	 */
-	function hideLauncher() {
+	function writeStorage(key, value) {
+		try {
+			window.sessionStorage.setItem(key, value);
+		} catch (error) {
+			// Private mode can reject storage. The chat and the hint still run on this page.
+		}
+	}
+
+	/**
+	 * Hides the hint and cancels its timers. Focus stays where it is.
+	 *
+	 * @return {void}
+	 */
+	function hideTeaser() {
+		window.clearTimeout(teaserShowTimer);
+		window.clearTimeout(teaserHideTimer);
+		teaserShowTimer = 0;
+		teaserHideTimer = 0;
+
+		if (!teaser) {
+			return;
+		}
+
+		teaser.classList.remove('is-visible');
+		teaser.hidden = true;
+	}
+
+	/**
+	 * Reveals the hint once, then hides it. A click on the text opens the chat.
+	 *
+	 * @return {void}
+	 */
+	function bindTeaser() {
+		var openControl;
+		var closeControl;
+
+		if (!teaser) {
+			return;
+		}
+
+		openControl = teaser.querySelector('.wpwc-n8n-chat-teaser__open');
+		closeControl = teaser.querySelector('.wpwc-n8n-chat-teaser__close');
+
+		if (openControl) {
+			openControl.addEventListener('click', function () {
+				hideTeaser();
+
+				if (button) {
+					button.click();
+				}
+			});
+		}
+
+		if (closeControl) {
+			closeControl.addEventListener('click', function () {
+				hideTeaser();
+			});
+		}
+
+		document.addEventListener('keydown', function (event) {
+			if (event.key !== 'Escape' || !teaser || teaser.hidden) {
+				return;
+			}
+
+			hideTeaser();
+		});
+	}
+
+	/**
+	 * Plays the entrance and two rings once per tab, then the hint.
+	 *
+	 * Skipped when this tab already opened the chat or already played the sequence.
+	 *
+	 * @return {void}
+	 */
+	function playAttention() {
 		if (!button) {
 			return;
 		}
 
-		button.classList.remove('is-loading');
+		if (readStorage(storageKey) === '1' || readStorage(attentionKey) === '1') {
+			return;
+		}
+
+		writeStorage(attentionKey, '1');
+		button.classList.add('is-attention');
+
+		if (!teaser) {
+			return;
+		}
+
+		teaserShowTimer = window.setTimeout(function () {
+			teaser.hidden = false;
+			teaser.classList.add('is-visible');
+			teaserHideTimer = window.setTimeout(hideTeaser, teaserVisibleMs);
+		}, teaserDelayMs);
+	}
+
+	/**
+	 * @return {void}
+	 */
+	function hideLauncher() {
+		hideTeaser();
+
+		if (!button) {
+			return;
+		}
+
+		button.classList.remove('is-loading', 'is-attention');
 		button.classList.add('is-hidden');
 		button.disabled = true;
 	}
@@ -271,11 +398,7 @@
 					}
 				});
 
-				try {
-					window.sessionStorage.setItem(storageKey, '1');
-				} catch (error) {
-					// Private mode can reject storage. The chat still works for this page.
-				}
+				writeStorage(storageKey, '1');
 
 				state = 'ready';
 				hideLauncher();
@@ -297,6 +420,8 @@
 
 	if (button) {
 		button.addEventListener('click', function () {
+			button.classList.remove('is-attention');
+			hideTeaser();
 			start(true);
 		});
 	}
@@ -307,18 +432,13 @@
 	 * @return {void}
 	 */
 	function resume() {
-		var stored = '';
-
-		try {
-			stored = window.sessionStorage.getItem(storageKey) || '';
-		} catch (error) {
-			return;
-		}
-
-		if (stored === '1') {
+		if (readStorage(storageKey) === '1') {
 			start(false);
 		}
 	}
+
+	bindTeaser();
+	playAttention();
 
 	if (document.readyState === 'complete') {
 		resume();

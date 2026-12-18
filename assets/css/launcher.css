@@ -1,5 +1,5 @@
 /**
- * Launcher button and the chat-window overrides that do not depend on the bundle.
+ * Launcher button, its one-time hint, and the chat-window overrides that do not depend on the bundle.
  *
  * Color and offset values come from the inline style printed with this file.
  * html:root is one element more specific than the bundle's :root, so these
@@ -23,12 +23,26 @@ html:root,
 	}
 }
 
-.wpwc-n8n-chat-launcher {
+.wpwc-n8n-chat-dock {
 	position: fixed;
 	z-index: 990;
 	right: var(--wpwc-chat-right, 20px);
 	bottom: var(--wpwc-chat-bottom, 24px);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: calc(100vw - 16px);
+}
+
+.wpwc-n8n-chat-dock:has(.wpwc-n8n-chat-launcher.is-hidden) {
+	pointer-events: none;
+}
+
+.wpwc-n8n-chat-launcher {
+	position: relative;
+	z-index: 0;
 	display: inline-flex;
+	flex: 0 0 auto;
 	align-items: center;
 	justify-content: center;
 	width: 56px;
@@ -92,17 +106,133 @@ html:root,
 	display: none;
 }
 
+.wpwc-n8n-chat-launcher.is-attention {
+	animation:
+		wpwc-n8n-chat-in 0.35s ease-out both,
+		wpwc-n8n-chat-ring 0.8s ease-out 0.8s 2;
+}
+
+.wpwc-n8n-chat-teaser {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	max-width: 240px;
+	margin: 0;
+	padding: 8px 6px 8px 14px;
+	border-radius: 14px;
+	background: #fff;
+	color: #1f2b44;
+	box-shadow: 0 8px 24px rgba(31, 43, 68, 0.18);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+.wpwc-n8n-chat-teaser[hidden] {
+	display: none;
+}
+
+.wpwc-n8n-chat-teaser.is-visible {
+	display: flex;
+	animation: wpwc-n8n-chat-teaser-in 0.28s ease-out both;
+}
+
+.wpwc-n8n-chat-teaser::after {
+	content: "";
+	position: absolute;
+	right: -6px;
+	bottom: 18px;
+	border: 6px solid transparent;
+	border-right: 0;
+	border-left-color: #fff;
+}
+
+.wpwc-n8n-chat-teaser__open,
+.wpwc-n8n-chat-teaser__close {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	line-height: inherit;
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.wpwc-n8n-chat-teaser__open {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 4px 0;
+	text-align: start;
+	white-space: normal;
+}
+
+.wpwc-n8n-chat-teaser__open:hover {
+	color: var(--chat--color--primary, #d61c3b);
+}
+
+.wpwc-n8n-chat-teaser__close {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	color: #5c6b82;
+}
+
+.wpwc-n8n-chat-teaser__close:hover {
+	background: rgba(31, 43, 68, 0.06);
+	color: #1f2b44;
+}
+
+.wpwc-n8n-chat-teaser__close svg {
+	display: block;
+	width: 14px;
+	height: 14px;
+}
+
+.wpwc-n8n-chat-teaser__open:focus-visible,
+.wpwc-n8n-chat-teaser__close:focus-visible {
+	outline: 2px solid var(--chat--color--primary, #d61c3b);
+	outline-offset: 2px;
+}
+
 @media (max-width: 480px) {
-	.wpwc-n8n-chat-launcher {
+	.wpwc-n8n-chat-dock {
 		right: var(--wpwc-chat-right, 20px);
 		bottom: var(--wpwc-chat-bottom-mobile, 20px);
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 10px;
+	}
+
+	.wpwc-n8n-chat-launcher {
 		width: 52px;
 		height: 52px;
+	}
+
+	.wpwc-n8n-chat-teaser {
+		max-width: min(240px, calc(100vw - 32px));
+	}
+
+	.wpwc-n8n-chat-teaser::after {
+		right: 18px;
+		bottom: -6px;
+		border: 6px solid transparent;
+		border-bottom: 0;
+		border-top-color: #fff;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.wpwc-n8n-chat-launcher.is-loading::after {
+	.wpwc-n8n-chat-launcher.is-loading::after,
+	.wpwc-n8n-chat-launcher.is-attention,
+	.wpwc-n8n-chat-teaser.is-visible {
 		animation: none;
 	}
 }
@@ -110,6 +240,42 @@ html:root,
 @keyframes wpwc-n8n-chat-spin {
 	to {
 		transform: rotate(360deg);
+	}
+}
+
+@keyframes wpwc-n8n-chat-in {
+	from {
+		transform: scale(0.9);
+	}
+
+	to {
+		transform: scale(1);
+	}
+}
+
+@keyframes wpwc-n8n-chat-ring {
+	0% {
+		box-shadow:
+			0 8px 24px rgba(31, 43, 68, 0.28),
+			0 0 0 0 color-mix(in srgb, var(--chat--color--primary, #d61c3b) 45%, transparent);
+	}
+
+	100% {
+		box-shadow:
+			0 8px 24px rgba(31, 43, 68, 0.28),
+			0 0 0 14px color-mix(in srgb, var(--chat--color--primary, #d61c3b) 0%, transparent);
+	}
+}
+
+@keyframes wpwc-n8n-chat-teaser-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
 	}
 }
 

@@ -104,15 +104,45 @@ class Widget {
 		$label    = isset( $settings['launcher_label'] ) && is_string( $settings['launcher_label'] ) && '' !== $settings['launcher_label']
 			? $settings['launcher_label']
 			: Settings::text_defaults()['launcher_label'];
+		$teaser   = $this->text_setting( $settings, 'teaser_text' );
 
 		echo '<div id="wpwc-n8n-chat"></div>';
+		echo '<div class="wpwc-n8n-chat-dock">';
+		$this->render_teaser( $teaser );
 		printf(
 			'<button type="button" class="wpwc-n8n-chat-launcher" aria-label="%1$s" title="%1$s">',
 			esc_attr( $label )
 		);
 		echo '<svg class="wpwc-n8n-chat-launcher__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">';
 		echo '<path fill="currentColor" d="M12 3c5.5 0 10 3.58 10 8s-4.5 8-10 8c-1.24 0-2.43-.18-3.53-.5C5.55 21 2 21 2 21c2.33-2.33 2.7-3.9 2.75-4.5C3.05 15.07 2 13.13 2 11c0-4.42 4.5-8 10-8"/>';
-		echo '</svg></button>';
+		echo '</svg></button></div>';
+	}
+
+	/**
+	 * Prints the one-time hint beside the launcher.
+	 *
+	 * An empty string prints nothing. The loader reveals the hint after a short delay.
+	 *
+	 * @param string $text Hint text.
+	 * @return void
+	 */
+	private function render_teaser( string $text ): void {
+		if ( '' === $text ) {
+			return;
+		}
+
+		echo '<div class="wpwc-n8n-chat-teaser" hidden aria-live="polite">';
+		printf(
+			'<button type="button" class="wpwc-n8n-chat-teaser__open">%s</button>',
+			esc_html( $text )
+		);
+		printf(
+			'<button type="button" class="wpwc-n8n-chat-teaser__close" aria-label="%s">',
+			esc_attr__( 'Dismiss chat hint', 'wpwc-n8n-chat' )
+		);
+		echo '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">';
+		echo '<path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/>';
+		echo '</svg></button></div>';
 	}
 
 	/**
